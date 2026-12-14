@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MayaH: koreys tilini o'zbek tilida o'rganing. To'liq Hangul, lug'at, grammatika, TOPIK mashqlari va dialoglar.">
+<meta name="theme-color" content="#1457d9">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="MayaH: koreys tilini o'zbek tilida o'rganing">
+<meta property="og:description" content="Hangul, lug'at, grammatika, TOPIK mashqlari va kunlik maqsadlar.">
+<meta property="og:type" content="website">
+<title>MayaH — Koreys tilini o'rganing</title>
+<style>
+:root{--w:#fff;--b:#1457d9;--bd:#0a2e78;--g:#13a36e;--gl:#e3f6ee;--bl:#e8f0ff;--bg:#f6f9ff;--t:#12233f;--m:#5b6b86;--ln:#d9e3f5;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.6rem 1rem;background:var(--b);color:#fff;font-weight:600}
+button:hover{background:var(--bd)}button.g{background:var(--g)}button.g:hover{background:#0d8558}
+button.o{background:var(--w);color:var(--b);border:1.5px solid var(--ln)}button.o:hover{background:var(--bl)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--w);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.2rem;color:var(--bd);background:none;padding:0;white-space:nowrap}
+.logo:hover{background:none}.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--b),var(--g));color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+nav{display:flex;gap:.25rem;flex-wrap:wrap;flex:1}
+nav button{background:none;color:var(--m);padding:.5rem .8rem;white-space:nowrap}
+nav button:hover{background:var(--bl);color:var(--b)}nav button.on{background:var(--bl);color:var(--b)}
+main{max-width:1050px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2}h2{font-size:1.6rem;margin-bottom:.3rem}h3{font-size:1.1rem}
+.sub{color:var(--m);margin-bottom:1.2rem}
+.card{background:var(--w);border:1px solid var(--ln);border-radius:var(--r);padding:1.1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.hero{display:grid;gap:1.5rem;grid-template-columns:1.2fr 1fr;background:linear-gradient(135deg,var(--bd),var(--b));color:#fff;border-radius:22px;padding:2.2rem;align-items:center}
+.hero p{opacity:.9;margin:.8rem 0 1.3rem;max-width:46ch}
+.hero .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.phrase{background:var(--w);color:var(--t);border-radius:18px;padding:1.5rem;text-align:center;cursor:pointer;border:0;width:100%}
+.phrase:hover{background:var(--w)}.phrase b{display:block;font-size:2.3rem;color:var(--b);line-height:1.3}.phrase span{color:var(--g);font-weight:700}.phrase small{display:block;color:var(--m);margin-top:.4rem}
+.tile{text-align:left;background:var(--w);color:var(--t);border:1px solid var(--ln);padding:1.1rem;border-radius:var(--r)}
+.tile:hover{background:var(--w);border-color:var(--g);transform:translateY(-2px)}.tile b{color:var(--b)}.tile p{color:var(--m);font-weight:400;font-size:.9rem}
+.ko{font-size:1.7rem;font-weight:700;color:var(--bd)}.rom{color:var(--g);font-size:.9rem;font-weight:600}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{background:var(--w);color:var(--m);border:1.5px solid var(--ln);padding:.3rem .8rem;border-radius:99px}
+.chip:hover{background:var(--bl)}.chip.on{background:var(--b);color:#fff;border-color:var(--b)}
+input,select{font:inherit;max-width:100%;padding:.6rem .8rem;border:1.5px solid var(--ln);border-radius:10px;background:var(--w)}
+.word.done{border-color:var(--g);background:var(--gl)}.hide .uz{filter:blur(7px);cursor:pointer}.hide .uz.show{filter:none}
+.bar{height:10px;background:var(--bl);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.ring{--p:0;width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--g) calc(var(--p)*1%),var(--bl) 0);display:grid;place-items:center}
+.ring span{width:84px;height:84px;border-radius:50%;background:var(--w);display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:var(--bd)}
+.ex{background:var(--bl);border-left:4px solid var(--b);padding:.6rem .8rem;border-radius:8px;margin:.5rem 0}.ex em{display:block;color:var(--m);font-style:normal;font-size:.9rem}
+.opt{display:block;width:100%;text-align:left;background:var(--w);color:var(--t);border:1.5px solid var(--ln);margin-bottom:.5rem}
+.opt:hover:not(:disabled){background:var(--bl)}.opt.ok{background:var(--gl);border-color:var(--g)}.opt.no{background:#fdecec;border-color:#d64545}
+.chat{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;padding:1rem;background:var(--w);border:1px solid var(--ln);border-radius:var(--r)}
+.msg{max-width:80%;padding:.6rem .9rem;border-radius:14px}.msg small{display:block;opacity:.75}
+.bot{background:var(--bl);align-self:flex-start}.me{background:var(--g);color:#fff;align-self:flex-end}
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:1rem}
+.stat b{display:block;font-size:2rem;color:var(--b)}.stat span{color:var(--m);font-size:.9rem}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:140px}.bars div{flex:1;background:var(--b);border-radius:8px 8px 0 0;min-height:4px;color:#fff;text-align:center;font-size:.8rem;padding-top:2px}
+.flex{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.fc .in{position:relative;height:150px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border-radius:var(--r)}.fc{perspective:900px}.fc .in.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--w);border:1px solid var(--ln);border-radius:var(--r);padding:.6rem}
+.face small{color:var(--m);margin-top:.3rem}.face.back{transform:rotateY(180deg);background:var(--bd);color:#fff;border-color:var(--bd)}.face.back b{font-size:1.4rem}.face.back span{opacity:.75}
+.fc.done .face:not(.back){border-color:var(--g);background:var(--gl)}.fc .act{display:flex;gap:.4rem;margin-top:.5rem}.fc .act button{flex:1}
+[data-theme=dark]{--bg:#0c1426;--w:#14203a;--t:#e8eefc;--m:#9aa9c7;--ln:#26365a;--bl:#1b2b4d;--gl:#10392d;--g:#1fbf84;--b:#4a7dff;--bd:#1e3f95;color-scheme:dark}
+[data-theme=dark] button.g,[data-theme=dark] .msg.me{background:#0f8f65}[data-theme=dark] .ko,[data-theme=dark] .logo,[data-theme=dark] .ring span{color:#bcd0ff}
+[data-theme=dark] .opt.no{background:#4a1f26;border-color:#d64545}#th{margin-left:auto;padding:.4rem .7rem}
+.opt.sel{border-color:var(--b);background:var(--bl)}
+@media(max-width:760px){.flex label{max-width:100%}.flex select{width:100%}.hero{grid-template-columns:1fr;padding:1.4rem}header{flex-direction:column;align-items:flex-start;gap:.3rem}nav{width:100%;flex-wrap:nowrap;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* MayaH responsive layout */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:hidden}
+header,main,#app{min-width:0;max-width:100%}
+main{width:100%}
+nav{min-width:0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav button{flex:0 0 auto;min-height:42px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card,.tile,.hero,.phrase{min-width:0;overflow-wrap:anywhere}
+input,select,textarea{width:auto;max-width:100%;font-size:16px}
+button{min-height:42px;touch-action:manipulation}
+img,svg,video,canvas{max-width:100%;height:auto}
+.chat{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){
+ header{width:100%;padding:.65rem .75rem;gap:.45rem}
+ header .logo{font-size:1.1rem}
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:.25rem;padding:.15rem 0 .35rem;white-space:nowrap}
+ nav button{font-size:.88rem;padding:.55rem .7rem}
+ #th{align-self:flex-end;margin-top:-2.7rem}
+ main{padding:1rem .8rem 2rem}
+ .hero{grid-template-columns:minmax(0,1fr);padding:1.25rem;gap:1rem;border-radius:16px}
+ .hero h1{font-size:clamp(1.55rem,7vw,2.1rem)}
+ .phrase{padding:1rem}
+ .phrase b{font-size:clamp(1.65rem,8vw,2.2rem)}
+ .card,.tile{padding:.9rem}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.75rem}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .stat b{font-size:1.6rem}
+ .bars{gap:.3rem}
+ .msg{max-width:90%}
+ .chat{height:min(55vh,380px);padding:.75rem}
+ .fc .in{height:135px}
+}
+@media(max-width:420px){
+ main{padding:.85rem .65rem 1.5rem}
+ h1{font-size:1.65rem}
+ h2{font-size:1.35rem}
+ .grid,.stats{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:1rem}
+ .hero .row{display:grid;grid-template-columns:minmax(0,1fr)}
+ .hero .row button{width:100%}
+ .ring{width:92px;height:92px}
+ .ring span{width:70px;height:70px}
+ .chips{gap:.3rem}
+ .chip{font-size:.88rem;padding:.35rem .65rem}
+ input,select{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" onclick="go('home')"><i>한</i>MayaH</button>
+  <nav id="nav"></nav><button class="o" id="th" onclick="togTheme()" aria-label="Tungi va kunduzgi rejim">🌙</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ---------- Ma'lumotlar ---------- */
+const V=[
+["안녕하세요","annyeonghaseyo","Salom","Salomlashuv"],["감사합니다","gamsahamnida","Rahmat","Salomlashuv"],["죄송합니다","joesonghamnida","Kechirasiz","Salomlashuv"],["네","ne","Ha","Salomlashuv"],["아니요","aniyo","Yo'q","Salomlashuv"],["안녕히 가세요","annyeonghi gaseyo","Xayr (ketayotganga)","Salomlashuv"],
+["가족","gajok","Oila","Oila"],["어머니","eomeoni","Ona","Oila"],["아버지","abeoji","Ota","Oila"],["친구","chingu","Do'st","Oila"],["선생님","seonsaengnim","O'qituvchi","Oila"],["학생","haksaeng","Talaba / o'quvchi","Oila"],
+["물","mul","Suv","Ovqat"],["밥","bap","Guruch / ovqat","Ovqat"],["빵","ppang","Non","Ovqat"],["커피","keopi","Qahva","Ovqat"],["김치","gimchi","Kimchi","Ovqat"],["사과","sagwa","Olma","Ovqat"],
+["하나","hana","Bir","Sonlar"],["둘","dul","Ikki","Sonlar"],["셋","set","Uch","Sonlar"],["일","il","Bir (xitoycha son)","Sonlar"],["이","i","Ikki (xitoycha son)","Sonlar"],["삼","sam","Uch (xitoycha son)","Sonlar"],
+["학교","hakgyo","Maktab","Kundalik"],["책","chaek","Kitob","Kundalik"],["집","jip","Uy","Kundalik"],["오늘","oneul","Bugun","Kundalik"],["공부","gongbu","O'qish","Kundalik"],["사랑","sarang","Sevgi","Kundalik"],
+["가다","gada","Bormoq","Fe'llar"],["오다","oda","Kelmoq","Fe'llar"],["먹다","meokda","Yemoq","Fe'llar"],["마시다","masida","Ichmoq","Fe'llar"],["보다","boda","Ko'rmoq","Fe'llar"],["하다","hada","Qilmoq","Fe'llar"],["읽다","ikda","O'qimoq","Fe'llar"],["쓰다","sseuda","Yozmoq","Fe'llar"],["자다","jada","Uxlamoq","Fe'llar"],["좋아하다","joahada","Yoqtirmoq","Fe'llar"],
+["내일","naeil","Ertaga","Vaqt"],["어제","eoje","Kecha","Vaqt"],["지금","jigeum","Hozir","Vaqt"],["아침","achim","Ertalab","Vaqt"],["저녁","jeonyeok","Kechqurun","Vaqt"],["주말","jumal","Dam olish kunlari","Vaqt"],
+["한국","hanguk","Koreya","Joylar"],["우즈베키스탄","ujeubekiseutan","O'zbekiston","Joylar"],["병원","byeongwon","Kasalxona","Joylar"],["식당","sikdang","Restoran","Joylar"],["시장","sijang","Bozor","Joylar"],["지하철","jihacheol","Metro","Joylar"],
+["크다","keuda","Katta","Sifatlar"],["작다","jakda","Kichik","Sifatlar"],["좋다","jota","Yaxshi","Sifatlar"],["예쁘다","yeppeuda","Chiroyli","Sifatlar"],["맛있다","masitda","Mazali","Sifatlar"],["많다","manta","Ko'p","Sifatlar"]];
+const X={
+"Salomlashuv":"안녕|annyeong|Salom (norasmiy);만나서 반갑습니다|mannaseo bangapseumnida|Tanishganimdan xursandman;괜찮아요|gwaenchanayo|Yaxshi / zarari yo'q;실례합니다|sillyehamnida|Kechirasiz (e'tibor jalb qilish);부탁합니다|butakamnida|Iltimos;어서 오세요|eoseo oseyo|Xush kelibsiz;잘 먹겠습니다|jal meokgetseumnida|Yeyishdan oldin aytiladigan ibora;안녕히 계세요|annyeonghi gyeseyo|Xayr (qolayotganga)",
+"Sonlar":"넷|net|To'rt;다섯|daseot|Besh;여섯|yeoseot|Olti;일곱|ilgop|Yetti;여덟|yeodeol|Sakkiz;아홉|ahop|To'qqiz;열|yeol|O'n;사|sa|To'rt (xitoycha son);오|o|Besh (xitoycha son);육|yuk|Olti (xitoycha son);칠|chil|Yetti (xitoycha son);팔|pal|Sakkiz (xitoycha son);구|gu|To'qqiz (xitoycha son);십|sip|O'n (xitoycha son);백|baek|Yuz;천|cheon|Ming;만|man|O'n ming;영|yeong|Nol;몇|myeot|Nechta;원|won|Von (pul birligi)",
+"Oila":"아내|anae|Xotin;남편|nampyeon|Er;아들|adeul|O'g'il;딸|ttal|Qiz (farzand);형|hyeong|Aka (yigitlar aytadi);누나|nuna|Opa (yigitlar aytadi);언니|eonni|Opa (qizlar aytadi);오빠|oppa|Aka (qizlar aytadi);동생|dongsaeng|Uka / singil;할머니|halmeoni|Buvi;할아버지|harabeoji|Bobo;부모님|bumonim|Ota-ona;아기|agi|Chaqaloq",
+"Ovqat":"고기|gogi|Go'sht;닭고기|dakgogi|Tovuq go'shti;소고기|sogogi|Mol go'shti;생선|saengseon|Baliq;계란|gyeran|Tuxum;우유|uyu|Sut;차|cha|Choy;주스|juseu|Sharbat;과일|gwail|Meva;야채|yachae|Sabzavot;감자|gamja|Kartoshka;양파|yangpa|Piyoz;당근|danggeun|Sabzi;토마토|tomato|Pomidor;바나나|banana|Banan;포도|podo|Uzum;수박|subak|Tarvuz;라면|ramyeon|Ramyon (tez lapsha);국|guk|Sho'rva;국수|guksu|Lapsha;소금|sogeum|Tuz;설탕|seoltang|Shakar",
+"Kundalik":"시간|sigan|Vaqt;돈|don|Pul;전화|jeonhwa|Telefon;컴퓨터|keompyuteo|Kompyuter;가방|gabang|Sumka;연필|yeonpil|Qalam;공책|gongchaek|Daftar;사전|sajeon|Lug'at (kitob);문|mun|Eshik;창문|changmun|Deraza;방|bang|Xona;침대|chimdae|Karavot;의자|uija|Stul;옷|ot|Kiyim;신발|sinbal|Poyabzal;우산|usan|Soyabon;자동차|jadongcha|Avtomobil;버스|beoseu|Avtobus;택시|taeksi|Taksi;비행기|bihaenggi|Samolyot;길|gil|Yo'l;영화|yeonghwa|Film;음악|eumak|Musiqa;사진|sajin|Surat;선물|seonmul|Sovg'a;생일|saengil|Tug'ilgan kun;날씨|nalssi|Ob-havo;회사|hoesa|Kompaniya;이름|ireum|Ism;숙제|sukje|Uy vazifasi;시험|siheom|Imtihon;수업|sueop|Dars;직업|jigeop|Kasb;이야기|iyagi|Hikoya / suhbat",
+"Fe'llar":"앉다|anda|O'tirmoq;서다|seoda|Turmoq (tik);만나다|mannada|Uchrashmoq;말하다|malhada|Gapirmoq;듣다|deutda|Eshitmoq;알다|alda|Bilmoq;모르다|moreuda|Bilmaslik;주다|juda|Bermoq;받다|batda|Olmoq;사다|sada|Sotib olmoq;팔다|palda|Sotmoq;살다|salda|Yashamoq;일하다|ilhada|Ishlamoq;가르치다|gareuchida|O'rgatmoq;배우다|baeuda|O'rganmoq;걷다|geotda|Yurmoq;타다|tada|Minmoq;열다|yeolda|Ochmoq;닫다|datda|Yopmoq;시작하다|sijakada|Boshlamoq;기다리다|gidarida|Kutmoq;찾다|chatda|Izlamoq;쉬다|swida|Dam olmoq;웃다|utda|Kulmoq;울다|ulda|Yig'lamoq;도와주다|dowajuda|Yordam bermoq;씻다|ssitda|Yuvinmoq;나가다|nagada|Chiqmoq;일어나다|ireonada|Uyg'onmoq / o'rnidan turmoq;사랑하다|saranghada|Sevmoq;들어가다|deureogada|Kirmoq;전화하다|jeonhwahada|Qo'ng'iroq qilmoq;끝나다|kkeunnada|Tugamoq;뛰다|ttwida|Yugurmoq",
+"Vaqt":"시|si|Soat (aniq vaqt);분|bun|Daqiqa;오전|ojeon|Tushdan oldin;오후|ohu|Tushdan keyin;낮|nat|Kunduz;밤|bam|Tun;매일|maeil|Har kuni;월요일|woryoil|Dushanba;화요일|hwayoil|Seshanba;수요일|suyoil|Chorshanba;목요일|mogyoil|Payshanba;금요일|geumyoil|Juma;토요일|toyoil|Shanba;일요일|iryoil|Yakshanba;달|dal|Oy;올해|olhae|Shu yil",
+"Joylar":"나라|nara|Mamlakat;도시|dosi|Shahar;서울|seoul|Seul;공항|gonghang|Aeroport;역|yeok|Bekat;은행|eunhaeng|Bank;가게|gage|Do'kon;마트|mateu|Supermarket;카페|kape|Kafe;호텔|hotel|Mehmonxona;공원|gongwon|Park;도서관|doseogwan|Kutubxona;대학교|daehakgyo|Universitet;화장실|hwajangsil|Hojatxona;바다|bada|Dengiz;산|san|Tog';강|gang|Daryo;여기|yeogi|Bu yer;우체국|ucheguk|Pochta;교실|gyosil|Sinf xonasi;사무실|samusil|Ofis",
+"Sifatlar":"높다|nopda|Baland;낮다|natda|Past;길다|gilda|Uzun;짧다|jjalda|Qisqa;적다|jeokda|Oz;빠르다|ppareuda|Tez;느리다|neurida|Sekin;멀다|meolda|Uzoq;가깝다|gakkapda|Yaqin;덥다|deopda|Issiq (havo);춥다|chupda|Sovuq (havo);뜨겁다|tteugeopda|Qaynoq;차갑다|chagapda|Muzdek;바쁘다|bappeuda|Band;피곤하다|pigonhada|Charchagan;행복하다|haengbokada|Baxtli;슬프다|seulpeuda|G'amgin;기쁘다|gippeuda|Xursand;아프다|apeuda|Og'rimoq / kasal;쉽다|swipda|Oson;어렵다|eoryeopda|Qiyin;재미있다|jaemiitda|Qiziqarli;싸다|ssada|Arzon;비싸다|bissada|Qimmat;깨끗하다|kkaekkeuthada|Toza;새|sae|Yangi",
+"Ranglar":"색|saek|Rang;빨간색|ppalgansaek|Qizil;파란색|paransaek|Ko'k;노란색|noransaek|Sariq;초록색|choroksaek|Yashil;검은색|geomeunsaek|Qora;하얀색|hayansaek|Oq;분홍색|bunhongsaek|Pushti",
+"Savol va olmoshlar":"누구|nugu|Kim;뭐|mwo|Nima;어디|eodi|Qayerda;언제|eonje|Qachon;왜|wae|Nima uchun;어떻게|eotteoke|Qanday;얼마|eolma|Qancha;무슨|museun|Qanday (qanaqa);이것|igeot|Bu narsa;그것|geugeot|U narsa;저것|jeogeot|Anavi narsa;나|na|Men (norasmiy);저|jeo|Men (hurmat bilan);우리|uri|Biz;그|geu|U (erkak)",
+"Tana":"머리|meori|Bosh;얼굴|eolgul|Yuz;눈|nun|Ko'z;코|ko|Burun;입|ip|Og'iz;귀|gwi|Quloq;손|son|Qo'l;발|bal|Oyoq (kaft);다리|dari|Oyoq;몸|mom|Tana;마음|maeum|Qalb / ko'ngil;건강|geongang|Sog'liq;배|bae|Qorin",
+"Tabiat":"하늘|haneul|Osmon;비|bi|Yomg'ir;바람|baram|Shamol;꽃|kkot|Gul;나무|namu|Daraxt;동물|dongmul|Hayvon;개|gae|It;고양이|goyangi|Mushuk;봄|bom|Bahor;여름|yeoreum|Yoz;가을|gaeul|Kuz;겨울|gyeoul|Qish"};
+for(const c in X)X[c].split(";").forEach(e=>{const a=e.split("|");V.push([a[0],a[1],a[2],c])});
+const CATS=["Hammasi",...new Set(V.map(v=>v[3]))];
+
+const G=[
+{t:"은/는 — mavzu qo'shimchasi",d:"Gapning mavzusini bildiradi. So'z unli bilan tugasa 는, undosh bilan tugasa 은 qo'shiladi.",e:[["저는 학생입니다.","Men talabaman."],["선생님은 한국 사람이에요.","O'qituvchi koreyalik."]]},
+{t:"이/가 — ega qo'shimchasi",d:"Gapning egasini ajratib ko'rsatadi. Unli bilan tugasa 가, undosh bilan tugasa 이.",e:[["책이 있어요.","Kitob bor."],["친구가 와요.","Do'st keladi."]]},
+{t:"을/를 — to'ldiruvchi qo'shimchasi",d:"Ish-harakat qaratilgan narsani bildiradi. Unli bilan tugasa 를, undosh bilan tugasa 을.",e:[["물을 마셔요.","Suv ichaman."],["커피를 좋아해요.","Qahvani yaxshi ko'raman."]]},
+{t:"입니다 / 이에요 / 예요 — «…man, …dir»",d:"Ega kimligini bildiradi. 입니다 — rasmiy, 이에요/예요 — oddiy xushmuomala shakl (undosh bilan 이에요, unli bilan 예요).",e:[["저는 우즈벡 사람이에요.","Men o'zbekman."],["이것은 책입니다.","Bu — kitob."]]},
+{t:"-아요/-어요 — hozirgi zamon",d:"Xushmuomala hozirgi zamon. Fe'l o'zagida oxirgi unli 아/오 bo'lsa -아요, aks holda -어요. 하다 → 해요.",e:[["가다 → 가요","Boraman"],["먹다 → 먹어요","Yeyman"],["공부하다 → 공부해요","O'qiyman"]]},
+{t:"에 / 에서 — joy qo'shimchalari",d:"에 — borish yo'nalishi va mavjudlik joyi; 에서 — harakat bajariladigan joy.",e:[["학교에 가요.","Maktabga boraman."],["집에서 공부해요.","Uyda o'qiyman."]]}];
+G.push(
+{t:"이 / 그 / 저 — ko'rsatish so'zlari",d:"이 — yaqindagi (bu), 그 — gapirayotgan yoki tinglovchiga yaqin (u), 저 — uzoqdagi (anavi). Ot oldidan qo'yiladi.",e:[["이 책은 제 거예요.","Bu kitob meniki."],["저 집이 커요.","Anavi uy katta."]]},
+{t:"도 — «ham»",d:"Ot oxiriga qo'shilib «ham» ma'nosini beradi. 은/는 va 이/가 o'rnida ishlatiladi.",e:[["저도 학생이에요.","Men ham talabaman."],["커피도 좋아해요.","Qahvani ham yoqtiraman."]]},
+{t:"있어요 / 없어요 — «bor / yo'q»",d:"Mavjudlikni bildiradi. Ega odatda 이/가 bilan keladi.",e:[["시간이 있어요.","Vaqtim bor."],["돈이 없어요.","Pulim yo'q."]]},
+{t:"안 / 못 — inkor",d:"안 — istamaslik yoki oddiy inkor, 못 — imkonsizlik (qila olmayman). Fe'l oldidan qo'yiladi.",e:[["안 가요.","Bormayman."],["못 가요.","Bora olmayman."]]},
+{t:"-고 싶어요 — «…moqchiman»",d:"Fe'l o'zagiga qo'shilib istakni bildiradi.",e:[["한국에 가고 싶어요.","Koreyaga bormoqchiman."],["물을 마시고 싶어요.","Suv ichmoqchiman."]]},
+{t:"-(으)세요 — hurmat bilan iltimos",d:"Hurmat bilan iltimos yoki taklif. O'zakda undosh bo'lsa -으세요, unli bo'lsa -세요.",e:[["앉으세요.","O'tiring."],["오세요.","Keling."]]});
+
+const GX=[
+"에게 / 한테 — «…ga» (odamga)|Odamga yoki jonzotga qaratilgan harakatda ishlatiladi. 한테 — og'zaki, 에게 — yozma va neytral.|친구에게 선물을 줘요.=Do'stga sovg'a beraman.;동생한테 전화해요.=Ukamga qo'ng'iroq qilaman.",
+"와/과, (이)랑 — «bilan, va»|Unli bilan tugasa 와, undosh bilan tugasa 과. (이)랑 — og'zaki shakl.|친구와 학교에 가요.=Do'stim bilan maktabga boraman.;빵이랑 우유를 먹어요.=Non va sut yeyman.",
+"의 — «ning» (egalik)|Egalikni bildiradi. Og'zaki tilda ko'pincha tushib qoladi.|친구의 집이에요.=Bu do'stimning uyi.;저의 이름은 알리예요.=Mening ismim Ali.",
+"부터 / 까지 — «dan … gacha»|Vaqt va joy chegarasini bildiradi.|아홉 시부터 다섯 시까지 일해요.=Soat to'qqizdan beshgacha ishlayman.;집에서 학교까지 멀어요.=Uydan maktabgacha uzoq.",
+"(으)로 — vosita va yo'nalish|Transport va vositani bildiradi. Unli yoki ㄹ bilan tugasa 로, undosh bilan tugasa 으로.|버스로 가요.=Avtobusda boraman.;지하철로 학교에 가요.=Metroda maktabga boraman.",
+"에 — vaqt qo'shimchasi|Aniq vaqtni bildiradi: soat, kun, oy.|아침에 일어나요.=Ertalab turaman.;일요일에 쉬어요.=Yakshanba kuni dam olaman.",
+"-ㅂ니다 / -습니다 — rasmiy shakl|Rasmiy hurmat shakli. Unli bilan tugasa -ㅂ니다, undosh bilan tugasa -습니다.|저는 학교에 갑니다.=Men maktabga boraman (rasmiy).;빵을 먹습니다.=Non yeyman (rasmiy).",
+"-았어요 / -었어요 — o'tgan zamon|Hozirgi zamon -아요/-어요 qoidasi bilan bir xil tanlanadi, faqat 요 oldidan -았/-었 qo'shiladi. 하다 → 했어요.|어제 학교에 갔어요.=Kecha maktabga bordim.;한국어를 공부했어요.=Koreys tilini o'qidim.",
+"-(으)ㄹ 거예요 — kelasi zamon|O'zak unli bilan tugasa -ㄹ 거예요, undosh bilan tugasa -을 거예요.|내일 갈 거예요.=Ertaga boraman.;저녁에 밥을 먹을 거예요.=Kechqurun ovqat yeyman.",
+"-고 — «va, keyin»|Ikkita fe'l yoki gapni ketma-ket bog'laydi. O'zakka qo'shiladi.|밥을 먹고 공부해요.=Ovqat yeb, o'qiyman.;크고 예뻐요.=Katta va chiroyli.",
+"-지만 — «lekin»|Qarama-qarshi fikrni bog'laydi. O'zakka qo'shiladi.|작지만 예뻐요.=Kichik, lekin chiroyli.;비싸지만 맛있어요.=Qimmat, lekin mazali.",
+"-아서 / -어서 — «…gani uchun»|Sabab bildiradi. O'zakka qo'shiladi, 하다 → 해서.|아파서 학교에 못 가요.=Kasal bo'lganim uchun maktabga bora olmayman.;바빠서 못 만나요.=Bandligim uchun uchrasha olmayman."];
+GX.forEach(x=>{const a=x.split("|");G.push({t:a[0],d:a[1],e:a[2].split(";").map(y=>y.split("="))})});
+const Q=[
+["«책» nima degani?",["Kitob","Qalam","Stol","Uy"],0,"책 (chaek) — kitob."],
+["«감사합니다» nima degani?",["Kechirasiz","Rahmat","Xayr","Salom"],1,"감사합니다 — rahmat."],
+["저___ 학생입니다. (Men talabaman.)",["를","에","는","에서"],2,"저 unli bilan tugaydi, shuning uchun mavzu qo'shimchasi 는 qo'shiladi."],
+["물___ 마셔요. (Suv ichaman.)",["을","가","에","는"],0,"물 undosh bilan tugaydi, to'ldiruvchi qo'shimchasi — 을."],
+["학교___ 가요. (Maktabga boraman.)",["에서","에","를","이"],1,"Borish yo'nalishi uchun 에 ishlatiladi."],
+["하나, 둘, ___",["넷","셋","일","사"],1,"Koreys sonlari: 하나, 둘, 셋 (bir, ikki, uch)."],
+["«어머니» nima degani?",["Ota","Do'st","Ona","Oila"],2,"어머니 (eomeoni) — ona."],
+["«먹다» fe'lining xushmuomala hozirgi zamon shakli?",["먹아요","먹어요","먹해요","먹이요"],1,"Oxirgi unli 아/오 emas, shuning uchun -어요: 먹어요."],
+["«오늘» nima degani?",["Kecha","Ertaga","Bugun","Hozir"],2,"오늘 (oneul) — bugun."],
+["Ketayotgan odamga «Xayr» deyish uchun?",["안녕하세요","감사합니다","안녕히 가세요","네"],2,"안녕히 가세요 — ketayotgan odamga aytiladi."],
+["저___ 학생이에요. (Men ham talabaman.)",["도","를","에","가"],0,"도 — «ham» ma'nosini beradi."],
+["«없어요» nima degani?",["Bor","Yo'q","Ketdi","Keldi"],1,"없어요 (eopseoyo) — yo'q, mavjud emas."],
+["한국에 가___ 싶어요. (Koreyaga bormoqchiman.)",["고","서","면","니"],0,"-고 싶어요 — «…moqchiman» shakli."],
+["«내일» nima degani?",["Kecha","Ertaga","Bugun","Hozir"],1,"내일 (naeil) — ertaga."],
+["«시장» nima degani?",["Maktab","Bozor","Kasalxona","Restoran"],1,"시장 (sijang) — bozor."],
+["집___ 공부해요. (Uyda o'qiyman.)",["에서","에","을","는"],0,"Harakat bajariladigan joy uchun 에서 ishlatiladi."],
+["«좋아하다» nima degani?",["Yoqtirmoq","Uxlamoq","Yozmoq","Bormoq"],0,"좋아하다 (joahada) — yoqtirmoq."],
+["«이 책» nima degani?",["Bu kitob","U kitob","Anavi kitob","Mening kitobim"],0,"이 — «bu», yaqindagi narsa."],
+["«안 가요» nima degani?",["Boraman","Bormayman","Bordim","Boramiz"],1,"안 — inkor, 안 가요 — bormayman."],
+["«맛있다» nima degani?",["Mazali","Katta","Kichik","Chiroyli"],0,"맛있다 (masitda) — mazali."]];
+
+const SC={
+"Tanishuv":[
+["안녕하세요! 이름이 뭐예요?","Salom! Ismingiz nima?",[["제 이름은 민수예요.","Mening ismim Minsu."],["저는 알리예요.","Men Aliman."]]],
+["만나서 반갑습니다. 어느 나라 사람이에요?","Tanishganimdan xursandman. Qaysi mamlakatdansiz?",[["저는 우즈베키스탄 사람이에요.","Men O'zbekistonlikman."],["우즈벡 사람이에요.","Men o'zbekman."]]],
+["와, 멋있어요! 한국어를 왜 공부해요?","Voy, ajoyib! Nima uchun koreys tilini o'rganasiz?",[["한국에서 일하고 싶어요.","Koreyada ishlashni xohlayman."],["케이팝이 좋아요.","K-pop menga yoqadi."]]],
+["좋아요! 열심히 공부하세요. 화이팅!","Zo'r! Qunt bilan o'qing. Olg'a!",null]],
+"Kafe":[
+["어서 오세요. 뭐 드릴까요?","Xush kelibsiz. Nima olasiz?",[["커피 주세요.","Qahva bering."],["물 주세요.","Suv bering."]]],
+["따뜻한 거요, 차가운 거요?","Issiqmi yoki sovuq?",[["따뜻한 거요.","Issiq bo'lsin."],["차가운 거요.","Sovuq bo'lsin."]]],
+["여기 있어요. 오천 원입니다.","Marhamat. Besh ming von.",[["감사합니다.","Rahmat."],["카드 돼요?","Karta bilan bo'ladimi?"]]],
+["네, 돼요. 안녕히 가세요!","Ha, bo'ladi. Xayr!",null]]};
+
+let QQ=Q;
+const Q2=[
+["비가 오___ 우산을 쓰세요. (Yomg'ir yog'ayotgani uchun soyabon oching.)",["니까","지만","고","면서"],0,"-(으)니까 sabab bildiradi va buyruq bilan ishlatilishi mumkin."],
+["시간이 있___ 같이 영화를 봐요. (Vaqtingiz bo'lsa birga film ko'raylik.)",["으면","지만","아서","는데"],0,"있다 undosh bilan tugaydi, shuning uchun -으면 («agar») qo'shiladi."],
+["한국어를 잘 하고 싶___ 매일 공부해요.",["어서","지만","으면","고"],0,"싶다 + -어서 = 싶어서 («xohlagani uchun»)."],
+["«약속» nima degani?",["Uchrashuv kelishuvi / va'da","Dori","Hikoya","Sovg'a"],0,"약속 (yaksok) — va'da yoki oldindan kelishilgan uchrashuv."],
+["«요즘» nima degani?",["Shu kunlarda","Kecha","Ertaga","Doim"],0,"요즘 (yojeum) — shu kunlarda, hozirgi paytda."],
+["저는 커피를 좋아하___ 홍차는 안 좋아해요.",["고","지만","니까","면서"],1,"-지만 qarama-qarshilikni bildiradi: «lekin»."],
+["친구를 기다리___ 책을 읽었어요.",["면서","니까","어서","으면"],0,"-(으)면서 ikki ishni bir vaqtda qilishni bildiradi: «…ib turib»."],
+["한국에 ___ 적이 있어요. (Koreyaga borganim bor.)",["간","가는","갈","가"],0,"-(으)ㄴ 적이 있다 — «…gan tajribam bor». 가다 → 간."],
+["내일은 비가 올 것 ___. (Ertaga yomg'ir yog'adiganga o'xshaydi.)",["같아요","좋아요","많아요","없어요"],0,"-(으)ㄹ 것 같다 — «…ganga o'xshaydi»."],
+["저는 운전___ 수 있어요. (Men mashina hayday olaman.)",["할","하는","한","해"],0,"운전하다 + -ㄹ 수 있다 → 운전할 수 있어요."],
+["«자기 전에» nima degani?",["Uxlashdan oldin","Uxlagandan keyin","Uxlayotib","Uxlamasdan"],0,"-기 전에 — «…dan oldin»."],
+["«먹은 후에» nima degani?",["Yegandan keyin","Yeyishdan oldin","Yeb turib","Yemasdan"],0,"-(으)ㄴ 후에 — «…gandan keyin»."],
+["«가려고 해요» nima degani?",["Bormoqchiman (niyat)","Bordim","Bora olmayman","Bormang"],0,"-(으)려고 하다 — niyat yoki reja bildiradi."],
+["«비 때문에 못 갔어요» nima degani?",["Yomg'ir tufayli bora olmadim","Yomg'irda bordim","Yomg'irdan keyin bordim","Yomg'ir yog'sa boraman"],0,"때문에 — «…tufayli» (sabab)."]];
+function startT(l){QQ=shuf(l===2?Q2:Q).map(q=>{const o=shuf(q[1].map((t,i)=>[t,i===q[2]]));return[q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]),q[3]]});T={i:0,s:0,a:null,lv:l};render()}
+const GY=[
+"-(으)니까 — «chunki»|Sabab bildiradi. Buyruq va taklif bilan ham ishlatiladi. Undosh bilan tugasa -으니까.|비가 오니까 우산을 쓰세요.=Yomg'ir yog'ayotgani uchun soyabon oching.;시간이 없으니까 빨리 가요.=Vaqt yo'qligi uchun tez boraylik.",
+"-(으)면 — «agar»|Shartni bildiradi. Undosh bilan tugasa -으면, unli bilan tugasa -면.|시간이 있으면 오세요.=Vaqtingiz bo'lsa keling.;비가 오면 집에 있어요.=Yomg'ir yog'sa uyda qolaman.",
+"-(으)ㄹ까요? — taklif savoli|Birgalikda biror ish qilishni taklif qilish yoki fikr so'rash uchun.|같이 갈까요?=Birga boraylikmi?;뭐 먹을까요?=Nima yeymiz?",
+"-(으)ㅂ시다 — «…aylik»|Birgalikda qilish taklifi (rasmiyroq).|갑시다.=Ketdik.;같이 먹읍시다.=Birga yeylik.",
+"-지 마세요 — «…mang»|Hurmat bilan man qilish. O'zakka qo'shiladi.|여기서 먹지 마세요.=Bu yerda yemang.;가지 마세요.=Bormang.",
+"-아/어 주세요 — «iltimos, qilib bering»|Iltimos bildiradi. -아요/-어요 qoidasi bilan o'zak tanlanadi.|문을 열어 주세요.=Eshikni oching.;도와 주세요.=Yordam bering.",
+"-(으)ㄹ 수 있어요/없어요 — «qila olaman»|Qobiliyat yoki imkoniyatni bildiradi.|한국어를 할 수 있어요.=Koreys tilida gapira olaman.;수영할 수 없어요.=Suza olmayman.",
+"-아/어야 해요 — «…ishim kerak»|Majburiyat yoki zaruratni bildiradi.|공부해야 해요.=O'qishim kerak.;일찍 일어나야 해요.=Erta turishim kerak.",
+"-(으)려고 하다 — niyat|Biror ishni qilish niyatini bildiradi.|한국에 가려고 해요.=Koreyaga bormoqchiman.;책을 사려고 해요.=Kitob olmoqchiman.",
+"-는 중이에요 — «…yapman»|Hozir davom etayotgan harakatni bildiradi.|지금 공부하는 중이에요.=Hozir o'qiyapman.;밥을 먹는 중이에요.=Ovqat yeyapman.",
+"-기 전에 / -(으)ㄴ 후에 — oldin va keyin|-기 전에 — «…dan oldin», -(으)ㄴ 후에 — «…gandan keyin».|자기 전에 책을 읽어요.=Uxlashdan oldin kitob o'qiyman.;밥을 먹은 후에 커피를 마셔요.=Ovqatdan keyin qahva ichaman.",
+"이/가 아니에요 — «emas»|Ega kimligini inkor qiladi.|저는 의사가 아니에요.=Men shifokor emasman.;이것은 책이 아니에요.=Bu kitob emas."];
+GY.forEach(x=>{const a=x.split("|");G.push({t:a[0],d:a[1],e:a[2].split(";").map(y=>y.split("="))})});
+const GZ=[
+"아주 / 너무 / 조금 — daraja so'zlari|Sifat yoki fe'l oldidan qo'yilib, darajani bildiradi: 아주 — juda, 너무 — haddan ziyod, 조금 — biroz.|아주 맛있어요.=Juda mazali.;조금 작아요.=Biroz kichik.;너무 커요.=Haddan ziyod katta.",
+"더 / 제일 — qiyoslash|더 — «ko'proq», 제일 — «eng».|이게 더 비싸요.=Bu qimmatroq.;한국 음식이 제일 맛있어요.=Koreys taomi eng mazali.",
+"보다 — «…dan ko'ra»|Taqqoslanayotgan narsaga qo'shiladi.|이것이 저것보다 커요.=Bu anavidan katta.;오늘이 어제보다 추워요.=Bugun kechagidan sovuq.",
+"그리고 / 그래서 / 하지만 — bog'lovchilar|그리고 — «va», 그래서 — «shuning uchun», 하지만 — «lekin». Yangi gapni boshlaydi.|비가 와요. 그래서 집에 있어요.=Yomg'ir yog'yapti. Shuning uchun uyda turibman.;작아요. 하지만 예뻐요.=Kichik. Lekin chiroyli.",
+"-네요 — «…ekan-ku»|Yangi bilib olingan yoki payqalgan narsaga taajjub bildiradi.|날씨가 좋네요.=Ob-havo yaxshi ekan.;맛있네요.=Mazali ekan.",
+"-죠? — «shunday emasmi?»|Tinglovchidan tasdiq so'rash yoki ma'qullash uchun.|맞죠?=To'g'rimi?;날씨가 좋죠?=Ob-havo yaxshi, shunday emasmi?",
+"개 / 명 / 권 — sanoq so'zlari|Sanoq so'zlari oldida sof koreys sonlari ishlatiladi: 한, 두, 세, 네. 개 — narsa, 명 — odam, 권 — kitob.|사과 두 개 주세요.=Ikkita olma bering.;학생이 세 명 있어요.=Uchta talaba bor.;책 한 권이에요.=Bitta kitob.",
+"Xitoycha sonlar: pul va sana|Pul, sana va telefon raqamlarida xitoycha sonlar (일, 이, 삼…) ishlatiladi.|이천 원입니다.=Ikki ming von.;오월 오일이에요.=Bu 5-may.",
+"Soat aytish|Soat — sof koreys sonlari + 시, daqiqa — xitoycha sonlar + 분.|지금 몇 시예요?=Hozir soat necha?;세 시 삼십 분이에요.=Soat 3:30.",
+"-ㅂ니까? / -습니까? — rasmiy savol|Rasmiy so'roq shakli. Unli bilan tugasa -ㅂ니까, undosh bilan tugasa -습니까.|학생입니까?=Talabamisiz?;무엇을 먹습니까?=Nima yeysiz?",
+"-(으)ㄴ / -는 — sifatdosh|Sifat o'zagiga -(으)ㄴ, fe'lga -는 qo'shilib, ot oldida turadi.|예쁜 꽃이에요.=Chiroyli gul.;맛있는 음식이에요.=Mazali taom.;먹는 사람이에요.=Yeyotgan odam.",
+"어디 / 뭐 / 누구 — savol so'zlari|Savol so'zi gapda javob o'rnida turadi, gap tartibi o'zgarmaydi.|어디에 가요?=Qayerga ketyapsiz?;이름이 뭐예요?=Ismingiz nima?;누구예요?=Bu kim?",
+"이/가 되다 — «bo'lmoq»|Kim yoki nima bo'lishni bildiradi. Ega 이/가 bilan keladi.|의사가 되고 싶어요.=Shifokor bo'lmoqchiman.;선생님이 됐어요.=O'qituvchi bo'ldim.",
+"-님 / 께서 — hurmat shakli|Hurmat qilingan odamning ismiga -님 qo'shiladi. 께서 — hurmatli ega qo'shimchasi, fe'lga -(으)시 qo'shiladi.|선생님께서 오세요.=O'qituvchi keladilar.;아버지께서 책을 읽으세요.=Otam kitob o'qiyaptilar."];
+GZ.forEach(x=>{const a=x.split("|");G.push({t:a[0],d:a[1],e:a[2].split(";").map(y=>y.split("="))})});
+/* ---------- Holat ---------- */
+const KEY="mayahai_v2";
+const DEFAULT_STATE=()=>({learned:[],lessons:[],tests:[],days:{},wt:5,sr:{}});
+const isIntArray=(a,max)=>Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=0&&x<max):[];
+function cleanState(raw){
+  const d=DEFAULT_STATE(); if(!raw||typeof raw!=="object"||Array.isArray(raw))return d;
+  d.learned=[...new Set(isIntArray(raw.learned,V.length))];
+  d.lessons=[...new Set(isIntArray(raw.lessons,G.length))];
+  d.wt=[3,5,10].includes(raw.wt)?raw.wt:5;
+  d.tests=Array.isArray(raw.tests)?raw.tests.slice(-300).filter(t=>t&&typeof t==="object"&&/^\d{4}-\d{2}-\d{2}$/.test(t.d)&&Number.isFinite(t.s)&&Number.isFinite(t.n)&&t.n>0&&t.s>=0&&t.s<=t.n).map(t=>({d:t.d,s:Math.floor(t.s),n:Math.floor(t.n),lv:t.lv===2?2:1})):[];
+  if(raw.days&&typeof raw.days==="object"&&!Array.isArray(raw.days))for(const [k,v] of Object.entries(raw.days).slice(-500)){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==="object")d.days[k]={w:0,l:0,t:0,c:0,r:0,nw:0,...Object.fromEntries(["w","l","t","c","r","nw"].map(a=>[a,Number.isFinite(v[a])?Math.max(0,Math.min(100000,Math.floor(v[a]))):0]))};
+  }
+  if(raw.sr&&typeof raw.sr==="object"&&!Array.isArray(raw.sr))for(const [k,v] of Object.entries(raw.sr))if(/^\d+$/.test(k)&&+k<V.length&&v&&typeof v==="object"&&/^\d{4}-\d{2}-\d{2}$/.test(v.due))d.sr[k]={box:Math.max(1,Math.min(5,Number(v.box)||1)),due:v.due};
+  if(["light","dark"].includes(raw.theme))d.theme=raw.theme;
+  return d;
+}
+let S;try{S=cleanState(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("mayahai_v1")||"null"))}catch(e){S=DEFAULT_STATE()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){console.warn("Natijalarni saqlab bo'lmadi",e)}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("en-CA");
+const day=()=>S.days[today()]||(S.days[today()]={w:0,l:0,t:0,c:0});
+const $=s=>document.querySelector(s);
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk=t=>`<button class="o" aria-label="Tinglash" onclick="say('${t}')">🔊</button>`;
+let cur="home",cat="Hammasi",q="",hideUz=false,T=null,C=null,pi=0;
+const NAV=[["home","Bosh sahifa"],["hangul","Hangul"],["vocab","Lug'at"],["review","Takrorlash"],["methods","Mashqlar"],["grammar","Grammatika"],["test","TOPIK testlar"],["chat","Dialog mashqi"],["dash","Taraqqiyot"],["goals","Kunlik maqsad"]];
+
+function streak(){let n=0,d=new Date();while(true){const k=d.toLocaleDateString("en-CA"),x=S.days[k];if(x&&(x.w||x.l||x.t||x.c||x.r)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
+function goals(){const d=day();return[["Yangi so'zlar o'rganish",d.w,S.wt,"so'z"],["Grammatika darsini tugatish",d.l,1,"dars"],["TOPIK mashqini yechish",d.t,1,"test"],["Dialog mashqini tugatish",d.c,1,"suhbat"]]}
+const pct=()=>Math.round(goals().reduce((a,g)=>a+Math.min(1,g[1]/g[2]),0)/4*100);
+const go=v=>{cur=v;if(v==="test")T=null;if(v==="review")R=null;if(v==="methods")M=null;render();scrollTo(0,0)};
+
+/* ---------- Sahifalar ---------- */
+const PH=[["안녕하세요","Salom!","annyeonghaseyo"],["감사합니다","Rahmat!","gamsahamnida"],["만나서 반갑습니다","Tanishganimdan xursandman","mannaseo bangapseumnida"],["화이팅","Olg'a, qunt bilan!","hwaiting"]];
+function home(){const p=PH[pi%PH.length];return`
+<section class="hero"><div><h1>Koreys tilini har kuni ozgina, lekin to'xtamasdan o'rganing</h1>
+<p>MayaH — o'zbek tilida tushuntirishlar, Hangul, lug'at, grammatika, TOPIK mashqlari va dialoglar bilan to'ldirilgan o'quv platformasi.</p>
+<div class="row"><button class="g" onclick="go('vocab')">O'rganishni boshlash</button><button style="background:rgba(255,255,255,.18)" onclick="go('test')">TOPIK mashqi</button></div></div>
+<button class="phrase" onclick="pi++;say(PH[pi%PH.length][0]);render()" aria-label="Keyingi ibora"><b>${p[0]}</b><span>${p[1]}</span><small>${p[2]} · bosing, keyingi ibora</small></button></section>
+<div class="card flex" style="margin:1rem 0"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1;min-width:200px"><h3>Bugungi maqsad</h3><p class="sub" style="margin:0">Seriya: ${streak()} kun. Bugungi maqsadlaringizni bajaring va seriyani saqlang.</p></div><button class="g" onclick="go('goals')">Maqsadlarni ko'rish</button></div>
+<div class="grid">${[["hangul","Hangul","Koreys alifbosi: harflar va talaffuz"],["vocab","Lug'at",V.length+" ta so'z, o'zbekcha tarjima va talaffuz bilan"],["review","Takrorlash","Unutilayotgan so'zlarni o'z vaqtida qaytaring"],["methods","Mashqlar","Lug'atni yodlashning 5 xil usuli"],["grammar","Grammatika","Boshlang'ich "+G.length+" ta dars, misollar bilan"],["test","TOPIK 1",Q.length+" savollik mashq testi va ball"],["chat","Dialog mashqi","Oldindan yozilgan koreyscha dialoglar"],["dash","Taraqqiyot","Natijalaringiz va statistikangiz"]].map(t=>`<button class="tile" onclick="go('${t[0]}')"><b>${t[1]}</b><p>${t[2]}</p></button>`).join("")}</div>`}
+
+const HV=[
+["ㅏ","아","a"],["ㅑ","야","ya"],["ㅓ","어","eo"],["ㅕ","여","yeo"],["ㅗ","오","o"],["ㅛ","요","yo"],["ㅜ","우","u"],["ㅠ","유","yu"],["ㅡ","으","eu"],["ㅣ","이","i"],
+["ㅐ","애","ae"],["ㅒ","얘","yae"],["ㅔ","에","e"],["ㅖ","예","ye"],["ㅘ","와","wa"],["ㅙ","왜","wae"],["ㅚ","외","oe / we"],["ㅝ","워","wo"],["ㅞ","웨","we"],["ㅟ","위","wi"],["ㅢ","의","ui"]
+];
+const HC=[
+["ㄱ","가","g / k"],["ㄲ","까","kk"],["ㄴ","나","n"],["ㄷ","다","d / t"],["ㄸ","따","tt"],["ㄹ","라","r / l"],["ㅁ","마","m"],["ㅂ","바","b / p"],["ㅃ","빠","pp"],["ㅅ","사","s"],["ㅆ","싸","ss"],["ㅇ","아","boshida jim / oxirida ng"],["ㅈ","자","j"],["ㅉ","짜","jj"],["ㅊ","차","ch"],["ㅋ","카","k"],["ㅌ","타","t"],["ㅍ","파","p"],["ㅎ","하","h"]
+];
+const BATCHIM=[
+["ㄱ, ㄲ, ㅋ","k","밖, 부엌"],["ㄴ","n","산"],["ㄷ, ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㅎ","t","옷, 낮, 꽃"],["ㄹ","l","달"],["ㅁ","m","밤"],["ㅂ, ㅍ","p","밥, 앞"],["ㅇ","ng","강"]
+];
+const INITIALS=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const VOWELS=HV.map(x=>x[0]);
+function composeHangul(){
+ const ci=INITIALS.indexOf($("#hgI").value),vi=VOWELS.indexOf($("#hgV").value),fi=$("#hgF").value;
+ if(ci<0||vi<0)return;
+ const finals=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+ const syllable=String.fromCharCode(0xAC00+(ci*21+vi)*28+finals.indexOf(fi));
+ $("#hgResult").textContent=syllable;$("#hgSpeak").hidden=false;$("#hgSpeak").onclick=()=>say(syllable);
+}
+function hangul(){
+ const b=a=>`<button class="tile" style="text-align:center" onclick="say('${a[1]}')"><span class="ko">${a[0]}</span><br><span class="rom">${a[2]}</span><p>${a[1]}</p></button>`,gs='style="grid-template-columns:repeat(auto-fill,minmax(105px,1fr))"';
+ return`<h2>Hangul — to'liq koreys alifbosi</h2><p class="sub">21 ta unli va 19 ta undosh. Harfni bosib, namunaviy bo'g'in talaffuzini eshiting. Romanizatsiya taxminiy yordamchi ko'rsatma; koreys tovushlari o'zbekchaga aynan teng emas.</p>
+ <h3 style="margin-bottom:.6rem">21 ta unli</h3><div class="grid" ${gs}>${HV.map(b).join("")}</div>
+ <h3 style="margin:1.2rem 0 .6rem">19 ta undosh (oddiy va qo'sh undoshlar)</h3><div class="grid" ${gs}>${HC.map(b).join("")}</div>
+ <div class="card" style="margin-top:1rem"><h3>Bo'g'in yasash mashqi</h3><p class="sub">Bitta boshlang'ich undosh, unli va ixtiyoriy oxirgi undoshni tanlang.</p><div class="flex"><label>Bosh undosh <select id="hgI">${INITIALS.map(x=>`<option>${x}</option>`).join("")}</select></label><label>Unli <select id="hgV">${VOWELS.map(x=>`<option>${x}</option>`).join("")}</select></label><label>Oxirgi undosh <select id="hgF">${["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"].map(x=>`<option value="${x}">${x||"Yo'q"}</option>`).join("")}</select></label><button class="g" onclick="composeHangul()">Bo'g'in tuzish</button></div><div class="flex" style="margin-top:.8rem"><span id="hgResult" class="ko" style="font-size:2.5rem">가</span><button id="hgSpeak" class="o" hidden>🔊 Eshitish</button></div></div>
+ <div class="card" style="margin-top:1rem"><h3>Batchim — bo'g'in oxiridagi undosh</h3><p class="sub">Bo'g'in oxirida turli harflar talaffuzda odatda 7 asosiy tovushga qisqaradi:</p><div style="display:grid;gap:.5rem">${BATCHIM.map(x=>`<div class="ex"><b>${x[0]} → ${x[1]}</b><em>Misollar: ${x[2]}</em></div>`).join("")}</div><p class="sub" style="margin:.6rem 0 0">Keyingi bo'g'in unli bilan boshlansa, ayrim batchim tovushlari keyingi bo'g'inga ulanib eshitiladi. Qo'sh batchimlar va tovush almashish qoidalari alohida mavzu sifatida o'rganiladi.</p></div>
+ <div class="card" style="margin-top:1rem"><h3>Bo'g'in qanday yig'iladi?</h3><p style="margin:.4rem 0">Koreys bo'g'ini bir blokda yoziladi: boshlang'ich undosh + unli + ixtiyoriy oxirgi undosh.</p><div class="ex"><b class="ko" style="font-size:1.15rem">한 = ㅎ + ㅏ + ㄴ</b> ${spk("한")}<em>han</em></div><div class="ex"><b class="ko" style="font-size:1.15rem">한국 = 한 + 국</b> ${spk("한국")}<em>hanguk — Koreya</em></div><p class="sub" style="margin:.6rem 0 0">ㅇ bo'g'in boshida tovushsiz boshlovchi, oxirida esa «ng» tovushidir.</p></div>`
+}
+
+function vocab(){const L=V.map((v,i)=>[v,i]).filter(([v])=>(cat==="Hammasi"||v[3]===cat)&&(v[0]+v[1]+v[2]).toLowerCase().includes(q.toLowerCase()));
+return`<h2>Lug'at</h2><p class="sub">Kartaning old tomonida koreyscha so'z, orqasida o'zbekcha tarjima. Kartani bosib aylantiring. ${S.learned.length}/${V.length} so'z o'rganildi.</p><button class="g" style="margin-bottom:1rem" onclick="go('methods')">Yodlash mashqlari: tanlash, eshitish, yozish, juftlash</button>
+<div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c.replace("'","\\'")}';render()">${c}</button>`).join("")}</div>
+<div class="flex" style="margin-bottom:1rem"><input id="q" placeholder="So'z qidirish…" value="${esc(q)}" oninput="q=this.value;render(1)"></div>
+<div class="grid">${L.map(([v,i])=>`<div class="fc ${S.learned.includes(i)?"done":""}"><div class="in" tabindex="0" role="button" aria-label="Tarjimani ko'rish uchun aylantiring" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flip')}"><div class="face"><span class="ko">${v[0]}</span><div class="rom">${v[1]}</div><small>Tarjima uchun bosing</small></div><div class="face back"><b>${v[2]}</b><span>${v[0]}</span></div></div><div class="act">${spk(v[0])}<button class="${S.learned.includes(i)?"g":"o"}" onclick="learn(${i})">${S.learned.includes(i)?"✓ Bildim":"Bildim"}</button></div></div>`).join("")||"<p>Hech narsa topilmadi. Boshqa so'z yozib ko'ring.</p>"}</div>`}
+function learn(i){const k=S.learned.indexOf(i);if(k<0){S.learned.push(i);day().w++}else S.learned.splice(k,1);save();render()}
+
+function grammar(){return`<h2>Boshlang'ich grammatika</h2><p class="sub">${S.lessons.length}/${G.length} dars tugatildi.</p>
+<div style="display:grid;gap:1rem">${G.map((g,i)=>`<div class="card"><h3>${i+1}. ${g.t}</h3><p style="margin:.4rem 0">${g.d}</p>${g.e.map(e=>`<div class="ex"><b class="ko" style="font-size:1.15rem">${e[0]}</b> <button class="o" style="padding:.1rem .5rem" onclick="say('${e[0].replace(/→.*/,"")}')">🔊</button><em>${e[1]}</em></div>`).join("")}<button class="${S.lessons.includes(i)?"g":"o"}" onclick="lesson(${i})">${S.lessons.includes(i)?"✓ Dars tugatildi":"Darsni tugatdim"}</button></div>`).join("")}</div>`}
+function lesson(i){if(!S.lessons.includes(i)){S.lessons.push(i);day().l++}save();render()}
+
+function test(){
+if(!T)return`<h2>TOPIK mashq testlari</h2><p class="sub">Savollar o'zbekcha izoh bilan. Bu rasmiy imtihon emas, tayyorgarlik uchun mashq. Natijangiz saqlanadi.</p><div class="grid"><button class="tile" onclick="startT(1)"><b>TOPIK 1 (boshlang'ich)</b><p>${Q.length} ta savol: so'zlar, asosiy grammatika, kundalik iboralar</p></button><button class="tile" onclick="startT(2)"><b>TOPIK 2 (o'rta daraja)</b><p>${Q2.length} ta savol: bog'lovchi qo'shimchalar va murakkabroq grammatika</p></button></div>`+hist();
+if(T.i>=QQ.length){const p=Math.round(T.s/QQ.length*100);return`<h2>Natija</h2><div class="card" style="text-align:center"><div class="ring" style="--p:${p};margin:0 auto 1rem"><span>${T.s}/${QQ.length}</span></div><h3>${p>=80?"Ajoyib natija!":p>=50?"Yaxshi, davom eting!":"Yana mashq qiling, albatta o'xshaydi!"}</h3><p class="sub">Ball: ${p}%</p><button class="g" onclick="startT(T.lv)">Qayta yechish</button> <button class="o" onclick="go('dash')">Taraqqiyotni ko'rish</button></div>`}
+const k=QQ[T.i];return`<h2>Savol ${T.i+1}/${QQ.length}</h2><div class="bar" style="margin:.5rem 0 1rem"><i style="width:${T.i/QQ.length*100}%"></i></div><div class="card"><h3 style="margin-bottom:1rem">${k[0]}</h3>${k[1].map((o,j)=>`<button class="opt ${T.a!==null?(j===k[2]?"ok":j===T.a?"no":""):""}" ${T.a!==null?"disabled":""} onclick="ans(${j})">${o}</button>`).join("")}${T.a!==null?`<div class="ex">${T.a===k[2]?"✓ To'g'ri! ":"✗ Noto'g'ri. "}${k[3]}</div><button class="g" onclick="nextQ()">${T.i+1<QQ.length?"Keyingi savol":"Natijani ko'rish"}</button>`:""}</div>`}
+function ans(j){if(T.a!==null)return;T.a=j;if(j===QQ[T.i][2])T.s++;render()}
+function nextQ(){T.i++;T.a=null;if(T.i>=QQ.length){S.tests.push({d:today(),s:T.s,n:QQ.length,lv:T.lv});day().t++;save()}render()}
+function hist(){return S.tests.length?`<h3 style="margin:1.2rem 0 .5rem">So'nggi natijalar</h3><div class="card">${S.tests.slice(-5).reverse().map(t=>`<p>${t.d} — TOPIK ${t.lv||1}: <b>${t.s}/${t.n}</b> (${Math.round(t.s/t.n*100)}%)</p>`).join("")}</div>`:""}
+
+function chat(){
+if(!C)return`<h2>Dialog mashqi</h2><p class="sub">Bu internet va AI modelisiz ishlaydigan, oldindan yozilgan dialog mashqi. Tayyor javobni tanlang yoki namunadagi javobni aynan yozib ko'ring; erkin matnni AI kabi tushunmaydi.</p><div class="grid">${Object.keys(SC).map(k=>`<button class="tile" onclick="startChat('${k}')"><b>${k}</b><p>${SC[k].length} bosqichli dialog</p></button>`).join("")}</div>`;
+const st=SC[C.sc][C.step];
+return`<div class="flex" style="justify-content:space-between"><h2>${C.sc}</h2><button class="o" onclick="C=null;render()">Boshqa stsenariy</button></div><div class="chat" id="log">${C.m.map(m=>`<div class="msg ${m[0]}">${esc(m[1])}<small>${esc(m[2]||"")}</small></div>`).join("")}</div>
+${st&&st[2]?`<div class="chips" style="margin:.8rem 0 .4rem">${st[2].map((o,i)=>`<button class="chip" onclick="reply('${o[0]}')">${o[0]}<br><small>${o[1]}</small></button>`).join("")}</div><div class="flex"><input id="u" style="flex:1" placeholder="Koreyscha yozing…" onkeydown="if(event.key==='Enter')sendU()"><button class="g" onclick="sendU()">Yuborish</button></div>`:`<div class="card" style="margin-top:.8rem">Suhbat tugadi. Ajoyib!<br><br><button class="g" onclick="startChat('${C.sc}')">Qayta boshlash</button></div>`}`}
+function startChat(k){C={sc:k,step:0,m:[],done:false};const s=SC[k][0];C.m.push(["bot",s[0],s[1]]);render();say(s[0])}
+function sendU(){const v=$("#u").value.trim();if(v)reply(v)}
+function reply(t){
+ t=String(t||"").trim().slice(0,300);if(!t||!C)return;
+ C.m.push(["me",t]);
+ if(!/[\uAC00-\uD7A3]/.test(t)){C.m.push(["bot","한국어로 써 보세요!","Koreyscha yozib ko'ring!"]);return render(2)}
+ const current=SC[C.sc][C.step],accepted=(current[2]||[]).some(o=>o[0]===t);
+ if(!accepted){C.m.push(["bot","이 연습은 정해진 답변만 확인할 수 있어요.","Bu ssenariy erkin gapni baholay olmaydi. Yuqoridagi namunaviy javoblardan birini aynan tanlang yoki yozing."]);return render(2)}
+ C.step++;const next=SC[C.sc][C.step];if(!next){C.m.push(["bot","수고하셨어요!","Mashq yakunlandi."]);return render(2)}
+ C.m.push(["bot",next[0],next[1]]);
+ if(!next[2]&&!C.done){C.done=true;day().c++;save()}render(2);say(next[0])
+}
+
+let R=null;const intv=[1,2,4,8,16];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")};
+function srStats(){S.sr=S.sr||{};const t=today(),ks=Object.keys(S.sr);const due=ks.filter(i=>S.sr[i].due<=t).map(Number);const nw=Math.max(0,Math.min(V.length-ks.length,S.wt-(day().nw||0)));return{due,nids:V.map((_,i)=>i).filter(i=>!S.sr[i]).slice(0,nw)}}
+function startR(){const a=srStats();R={q:[...a.due,...a.nids],i:0,show:false,ok:0,bad:0,again:{}};render()}
+function rate(good){const id=R.q[R.i],c=S.sr[id],d=day();
+if(good){if(R.again[id]&&c){c.box=1;c.due=addDays(1)}else if(!c){S.sr[id]={box:1,due:addDays(1)};d.nw=(d.nw||0)+1}else{c.box=Math.min(5,c.box+1);c.due=addDays(intv[c.box-1])}
+if(!S.learned.includes(id)){S.learned.push(id);d.w++}R.ok++}
+else{if(!c){S.sr[id]={box:1,due:today()};d.nw=(d.nw||0)+1}else{c.box=1;c.due=today()}R.bad++;if(!R.again[id]){R.again[id]=1;R.q.push(id)}}
+d.r=(d.r||0)+1;save();R.i++;R.show=false;render()}
+function review(){
+if(!R){const a=srStats();return`<h2>Takrorlash</h2><p class="sub">So'zlarni oraliq bilan takrorlash xotirada uzoq saqlaydi. Esda qolgan so'zlar kamroq, qiyin so'zlar tez-tez ko'rsatiladi.</p>
+<div class="stats"><div class="card stat"><b>${a.due.length}</b><span>takrorlash kerak</span></div><div class="card stat"><b>${a.nids.length}</b><span>bugungi yangi so'z</span></div><div class="card stat"><b>${Object.keys(S.sr).length}</b><span>mashq qilingan so'z</span></div></div>
+${a.due.length+a.nids.length?`<button class="g" onclick="startR()">Mashqni boshlash</button>`:`<div class="card">Bugungi takrorlash tugadi. Ertaga yana keling. Kuniga nechta yangi so'z kerakligini «Kunlik maqsad» bo'limida o'zgartirishingiz mumkin.</div>`}`}
+if(R.i>=R.q.length)return`<h2>Mashq tugadi!</h2><div class="card" style="text-align:center"><p style="font-size:1.1rem">Esladim: <b>${R.ok}</b> ta. Qiyin bo'ldi: <b>${R.bad}</b> ta.</p><p class="sub">Qiyin so'zlar yana ko'rsatiladi.</p><button class="g" onclick="R=null;render()">Tayyor</button></div>`;
+const v=V[R.q[R.i]];
+return`<div class="flex" style="justify-content:space-between"><h2>Takrorlash</h2><button class="o" onclick="R=null;render()">Tugatish</button></div><div class="bar" style="margin:.4rem 0 1rem"><i style="width:${R.i/R.q.length*100}%"></i></div>
+<div class="card" style="text-align:center;padding:2rem 1rem"><div class="ko" style="font-size:3rem">${v[0]}</div><div class="rom">${v[1]}</div><div style="margin-top:.4rem">${spk(v[0])}</div><div style="min-height:70px;margin:1rem 0"><h2 style="color:var(--g)">${R.show?v[2]:""}</h2></div>
+${R.show?`<div class="flex" style="justify-content:center"><button style="background:#c93c3c" onclick="rate(0)">Eslay olmadim</button><button class="g" onclick="rate(1)">Esladim</button></div>`:`<button onclick="R.show=true;render()">Tarjimani ko'rish</button>`}</div><p class="sub" style="margin-top:.6rem">Qolgan: ${R.q.length-R.i} ta</p>`}
+
+const MODES=[["choose","Tanlash: koreyscha → o'zbekcha","Koreyscha so'zning ma'nosini toping"],["rev","Tanlash: o'zbekcha → koreyscha","O'zbekcha ma'noga mos koreyscha so'zni toping"],["listen","Eshitib toping","So'zni tinglang va ma'nosini tanlang"],["type","Yozib mashq","Koreyscha so'zning o'zbekcha tarjimasini yozing"],["match","Juftlash","Koreys va o'zbek so'zlarini juftlab ulang"]];
+let M=null,mc="Hammasi";
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=t=>t.toLowerCase().replace(/\(.*?\)/g,"").replace(/[ʻʼ'’`‘]/g,"").replace(/\s+/g," ").trim();
+const alts=t=>t.split("/").map(norm).filter(Boolean);
+function startM(mode){const ids=V.map((_,i)=>i).filter(i=>mc==="Hammasi"||V[i][3]===mc);
+if(mode==="match"){const seen=new Set(),p=[];for(const i of shuf(ids)){if(!seen.has(V[i][2])&&p.length<6){seen.add(V[i][2]);p.push(i)}}M={mode,p,l:null,r:null,done:new Set(),err:0,m:"",R:shuf(p)}}
+else{M={mode,q:shuf(ids).slice(0,10),i:0,s:0,a:null,ok:null};mkOpts()}
+render(mode==="type"?3:0)}
+function mkOpts(){const id=M.q[M.i];if(id===undefined||M.mode==="type")return;const k=M.mode==="rev"?0:2,c=V[id][k];
+M.o=shuf([id,...shuf(V.map((_,i)=>i).filter(i=>i!==id&&V[i][k]!==c)).slice(0,3)]);if(M.mode==="listen")say(V[id][0])}
+function fin(ok){const id=M.q[M.i],d=day();M.ok=ok;if(ok)M.s++;else{const c=S.sr[id];if(c){c.box=1;c.due=today()}else S.sr[id]={box:1,due:today()}}d.r=(d.r||0)+1;save();render()}
+function pick(j){if(M.ok!==null)return;M.a=M.o[j];fin(M.o[j]===M.q[M.i])}
+function chk(){if(M.ok!==null)return;const t=norm($("#mt").value);if(t)fin(alts(V[M.q[M.i]][2]).includes(t))}
+function nxt(){M.i++;M.a=null;M.ok=null;mkOpts();render(M.mode==="type"?3:0)}
+function mclk(side,id){if(M.done.has(id))return;M[side]=id;M.m="";if(M.l!==null&&M.r!==null){if(M.l===M.r){M.done.add(M.l);const d=day();d.r=(d.r||0)+1;save()}else{M.err++;M.m="Bu juft mos emas. Qayta urinib ko'ring."}M.l=M.r=null}render()}
+function methods(){
+if(!M)return`<h2>Lug'atni yodlash usullari</h2><p class="sub">Bir necha xil usul bilan mashq qilish so'zlarni yaxshiroq eslab qolishga yordam beradi. Mashq uchun bo'limni tanlang.</p>
+<div class="chips">${CATS.map(c=>`<button class="chip ${c===mc?"on":""}" onclick="mc='${c.replace("'","\\'")}';render()">${c}</button>`).join("")}</div>
+<div class="grid">${MODES.map(m=>`<button class="tile" onclick="startM('${m[0]}')"><b>${m[1]}</b><p>${m[2]}</p></button>`).join("")}<button class="tile" onclick="go('vocab')"><b>Aylanadigan kartalar</b><p>Old tomonda so'z, orqasida tarjima</p></button><button class="tile" onclick="go('review')"><b>Oraliqli takrorlash</b><p>Unutilayotgan so'zlar o'z vaqtida qaytadi</p></button></div>
+<div class="card" style="margin-top:1rem"><h3>Yodlash maslahatlari</h3><p>Har kuni oz-ozdan takrorlash odatda bir kunda ko'p so'z yodlashdan samaraliroq. So'zni ovoz chiqarib ayting, gapda ishlating va qo'lda yozing. Xato qilgan so'zlaringiz «Takrorlash» bo'limiga o'zi tushadi.</p></div>`;
+const T0=MODES.find(m=>m[0]===M.mode),hd=`<div class="flex" style="justify-content:space-between"><h2>${T0[1]}</h2><button class="o" onclick="M=null;render()">Tugatish</button></div>`;
+if(M.mode==="match"){const dn=M.done.size===M.p.length,b=(sd,id,t)=>`<button class="opt ${M.done.has(id)?"ok":M[sd]===id?"sel":""}" ${M.done.has(id)?"disabled":""} onclick="mclk('${sd}',${id})">${t}</button>`;
+return hd+(dn?`<div class="card" style="text-align:center"><h3>Ajoyib! Hamma juftlar topildi.</h3><p class="sub">Xatolar soni: ${M.err}</p><button class="g" onclick="startM('match')">Qayta mashq qilish</button> <button class="o" onclick="M=null;render()">Boshqa usul</button></div>`:`<p class="sub">${M.m||"Chapdan koreyscha, o'ngdan o'zbekcha so'zni tanlang."}</p><div class="grid" style="grid-template-columns:1fr 1fr"><div>${M.p.map(i=>b("l",i,'<span class="ko" style="font-size:1.3rem">'+V[i][0]+"</span>")).join("")}</div><div>${M.R.map(i=>b("r",i,V[i][2])).join("")}</div></div>`)}
+if(M.i>=M.q.length)return`<h2>Natija</h2><div class="card" style="text-align:center"><div class="ring" style="--p:${M.s/M.q.length*100};margin:0 auto 1rem"><span>${M.s}/${M.q.length}</span></div><button class="g" onclick="startM('${M.mode}')">Qayta mashq qilish</button> <button class="o" onclick="M=null;render()">Boshqa usul</button></div>`;
+const id=M.q[M.i],v=V[id],an=M.ok!==null;
+const pr=M.mode==="rev"?`<h2 style="color:var(--g)">${v[2]}</h2>`:M.mode==="listen"?`<button style="font-size:1.4rem" onclick="say('${v[0]}')">🔊 Qayta eshitish</button>`:`<div class="ko" style="font-size:2.6rem">${v[0]}</div><div class="rom">${v[1]}</div>${spk(v[0])}`;
+const body=M.mode==="type"?`<input id="mt" style="width:100%;margin-bottom:.6rem" placeholder="O'zbekcha tarjimasini yozing…" ${an?"disabled":""} onkeydown="if(event.key==='Enter')chk()">${an?"":`<button class="g" onclick="chk()">Tekshirish</button>`}`:M.o.map((o,j)=>`<button class="opt ${an?(o===id?"ok":o===M.a?"no":""):""}" ${an?"disabled":""} onclick="pick(${j})">${M.mode==="rev"?'<span class="ko" style="font-size:1.3rem">'+V[o][0]+"</span>":V[o][2]}</button>`).join("");
+return hd+`<div class="bar" style="margin:.4rem 0 1rem"><i style="width:${M.i/M.q.length*100}%"></i></div><div class="card"><div style="text-align:center;margin-bottom:1rem">${pr}</div>${body}${an?`<div class="ex">${M.ok?"✓ To'g'ri!":"✗ Noto'g'ri."} <b class="ko" style="font-size:1.1rem">${v[0]}</b> — ${v[2]}<em>${v[1]}${M.ok?"":". So'z takrorlash ro'yxatiga qo'shildi."}</em></div><button class="g" onclick="nxt()">${M.i+1<M.q.length?"Keyingi":"Natijani ko'rish"}</button>`:""}</div>`}
+
+function dash(){const ts=S.tests,avg=ts.length?Math.round(ts.reduce((a,t)=>a+t.s/t.n,0)/ts.length*100):0;const days=Object.values(S.days).filter(x=>x.w||x.l||x.t||x.c||x.r).length;
+return`<h2>Taraqqiyot paneli</h2><p class="sub">Barcha natijalaringiz shu qurilmada saqlanadi.</p>
+<div class="stats">${[[S.learned.length+"/"+V.length,"o'rganilgan so'z"],[S.lessons.length+"/"+G.length,"tugatilgan dars"],[ts.length,"yechilgan test"],[avg+"%","o'rtacha ball"],[streak(),"kunlik seriya"],[days,"faol kun"]].map(s=>`<div class="card stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+<div class="card"><h3>So'nggi testlar</h3><br>${ts.length?`<div class="bars">${ts.slice(-8).map(t=>`<div style="height:${Math.max(t.s/t.n*100,4)}%" title="${t.d}">${Math.round(t.s/t.n*100)}</div>`).join("")}</div>`:"<p>Hali test yechilmagan. TOPIK 1 bo'limidan boshlang.</p>"}</div>
+<div class="card" style="margin-top:1rem"><h3>Lug'at bo'yicha</h3><br>${CATS.slice(1).map(c=>{const ids=V.map((v,i)=>v[3]===c?i:-1).filter(i=>i>=0),n=ids.filter(i=>S.learned.includes(i)).length;return`<p>${c}: ${n}/${ids.length}</p><div class="bar" style="margin-bottom:.7rem"><i style="width:${n/ids.length*100}%"></i></div>`}).join("")}</div>
+<br><div class="flex"><button class="o" onclick="exportProgress()">Natijalarni yuklab olish</button><label class="o" style="display:inline-flex;align-items:center;gap:.4rem">Zaxira nusxani tiklash <input type="file" accept="application/json,.json" onchange="importProgress(this.files[0])" style="max-width:190px"></label><button class="o" onclick="if(confirm('Barcha natijalar o\\'chirilsinmi?')){S=DEFAULT_STATE();save();render()}">Natijalarni tozalash</button></div><p class="sub" style="margin-top:.7rem">Ma'lumotlar shu brauzerda saqlanadi. Hisob, bulutli sinxronlash va boshqa qurilmaga avtomatik ko'chirish uchun server kerak.</p>`}
+
+function exportProgress(){
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="mayah-progress-backup.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function importProgress(file){
+ if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const incoming=cleanState(JSON.parse(reader.result));if(!confirm("Zaxira nusxasi joriy natijalarni almashtirsinmi?"))return;S=incoming;save();alert("Zaxira nusxasi tiklandi.");render()}catch(e){alert("Fayl noto'g'ri yoki buzilgan. JSON zaxira nusxasini tanlang.")}};reader.readAsText(file);
+}
+
+function goalsV(){return`<h2>Kunlik maqsadlar</h2><p class="sub">Maqsadlar har kuni yangilanadi va faoliyatingizga qarab o'zi belgilanadi.</p>
+<div class="card flex" style="margin-bottom:1rem"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div><h3>Bugungi umumiy natija</h3><p class="sub" style="margin:0">Seriya: ${streak()} kun</p><label>Kunlik so'z maqsadi: <select onchange="S.wt=+this.value;save();render()">${[3,5,10].map(n=>`<option ${n===S.wt?"selected":""}>${n}</option>`).join("")}</select></label></div></div>
+<div style="display:grid;gap:.8rem">${goals().map((g,i)=>`<div class="card"><div class="flex" style="justify-content:space-between"><b>${g[1]>=g[2]?"✅":"⬜"} ${g[0]}</b><span>${Math.min(g[1],g[2])}/${g[2]} ${g[3]}</span></div><div class="bar" style="margin-top:.5rem"><i style="width:${Math.min(1,g[1]/g[2])*100}%"></i></div></div>`).join("")}</div>
+<div class="grid" style="margin-top:1rem"><button class="tile" onclick="go('vocab')"><b>So'z o'rganish</b></button><button class="tile" onclick="go('grammar')"><b>Dars o'qish</b></button><button class="tile" onclick="go('test')"><b>Test yechish</b></button><button class="tile" onclick="go('chat')"><b>Suhbatlashish</b></button></div>`}
+
+/* ---------- Render ---------- */
+function render(f){
+$("#nav").innerHTML=NAV.map(n=>`<button class="${n[0]===cur?"on":""}" onclick="go('${n[0]}')">${n[1]}</button>`).join("");
+const V2={home,hangul,vocab,review,methods,grammar,test,chat,dash,goals:goalsV};$("#app").innerHTML=V2[cur]();
+if(f===1){const i=$("#q");i.focus();i.setSelectionRange(99,99)}
+if(f===3){const u=$("#mt");if(u)u.focus()}
+if(f===2){const l=$("#log");if(l)l.scrollTop=l.scrollHeight;const u=$("#u");if(u)u.focus()}}
+const applyTheme=()=>{const t=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;const b=$("#th");if(b)b.textContent=t==="dark"?"☀️":"🌙"};
+const togTheme=()=>{S.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";save();applyTheme()};
+applyTheme();render();
+</script>
+</body>
+</html>
